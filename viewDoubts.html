@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 
-=======
->>>>>>> friend/main
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,14 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DoubtHub | Explore Doubts</title>
     <link rel="stylesheet" href="dashboard.css">
-<<<<<<< HEAD
 </head>
 <body>
-=======
-    <script src="dashboard-auth.js" defer></script>
-</head>
-<body data-role="student">
->>>>>>> friend/main
 
 <nav class="topbar">
     <a href="studentDashboard.html" class="brand">DoubtHub<span>.</span></a>
@@ -24,11 +15,9 @@
         <a href="studentDashboard.html">Dashboard</a>
         <a href="postDoubt.html">Ask a Doubt</a>
         <a href="viewDoubts.html" class="active">Explore Doubts</a>
-<<<<<<< HEAD
         <a href="index.html">Logout</a>
-=======
-        <a href="index.html" id="logoutLink">Logout</a>
->>>>>>> friend/main
+
+
     </div>
 </nav>
 
@@ -44,7 +33,7 @@
 
     <div class="section-heading">
         <h2>Recent doubts</h2>
-<<<<<<< HEAD
+
         <span class="badge">MCA — Section A</span>
     </div>
 
@@ -107,18 +96,16 @@
             <p class="form-note answer-message" aria-live="polite"></p>
         </article>
     </div>
-=======
         <span class="badge" id="classInfo">Your class</span>
     </div>
 
     <div id="doubtList"></div>
->>>>>>> friend/main
 </main>
 
 <footer class="footer">© 2026 DoubtHub · Learn · Share · Grow</footer>
 
 <script>
-<<<<<<< HEAD
+
 document.querySelectorAll(".like-btn").forEach(function(button) {
     button.addEventListener("click", function() {
         const count = button.querySelector(".likes");
@@ -151,11 +138,7 @@ document.getElementById("searchDoubts").addEventListener("input", function() {
             ? "block" : "none";
     });
 });
-</script>
 
-</body>
-</html>
-=======
 const authToken = sessionStorage.getItem("doubthubToken");
 const list = document.getElementById("doubtList");
 
@@ -246,4 +229,3 @@ loadDoubts();
 
 </body>
 </html>
->>>>>>> friend/main

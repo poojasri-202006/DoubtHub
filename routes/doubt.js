@@ -1,13 +1,18 @@
+
 const express = require("express");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
+
 const Doubt = require("../models/Doubt");
 const User = require("../models/User");
 
 const router = express.Router();
 
 
-   
+// =====================================
+// AUTHENTICATION MIDDLEWARE
+// =====================================
+
 async function protect(req, res, next) {
     try {
         const header = req.headers.authorization || "";
@@ -19,7 +24,11 @@ async function protect(req, res, next) {
         }
 
         const token = header.split(" ")[1];
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        const decoded = jwt.verify(
+            token,
+            process.env.JWT_SECRET
+        );
 
         req.user = await User.findById(decoded.id);
 
@@ -29,7 +38,6 @@ async function protect(req, res, next) {
             });
         }
 
-        // Prevent access until the temporary password is changed.
         if (req.user.mustChangePassword) {
             return res.status(403).json({
                 message: "Please change your temporary password first.",
@@ -47,60 +55,167 @@ async function protect(req, res, next) {
 }
 
 
+// =====================================
+// POST A NEW DOUBT
+// =====================================
+
 router.post("/", protect, async (req, res) => {
     try {
+
         if (req.user.role !== "student") {
-            return res.status(403).json({ message: "Only students can post doubts." });
+            return res.status(403).json({
+                message: "Only students can post doubts."
+            });
         }
-        const { course, courseCode, topic, title, description } = req.body;
+
+        const {
+            course,
+            courseCode,
+            topic,
+            title,
+            description
+        } = req.body;
+
         if (!course || !courseCode || !title || !description) {
-            return res.status(400).json({ message: "Please fill all required fields." });
+            return res.status(400).json({
+                message: "Please fill all required fields."
+            });
         }
+
         const doubt = await Doubt.create({
-            course, courseCode, topic, title, description,
+
+            course: course.trim(),
+            courseCode: courseCode.trim(),
+            topic: topic ? topic.trim() : "",
+            title: title.trim(),
+            description: description.trim(),
+
             postedBy: req.user.userId,
             className: req.user.className,
             section: req.user.section
+
         });
-        res.status(201).json({ message: "Doubt posted!", doubt });
+
+        res.status(201).json({
+            message: "Doubt posted successfully!",
+            doubt
+        });
+
     } catch (error) {
-        res.status(500).json({ message: "Server error: " + error.message });
+
+        console.log("Post doubt error:", error);
+
+        res.status(500).json({
+            message: "Server error: " + error.message
+        });
+
     }
 });
+
+
+// =====================================
+// GET DOUBTS
+// =====================================
 
 router.get("/", protect, async (req, res) => {
     try {
-        let filter = {};
-        if (req.user.role === "student") {
-            filter = { className: req.user.className, section: req.user.section };
-        } else {
-            filter = { course: { $in: req.user.subjects } };
-        }
-        const doubts = await Doubt.find(filter).sort({ createdAt: -1 }).lean();
 
-        doubts.forEach(d => {
-            delete d.postedBy;
-            d.answers.forEach(a => delete a.likedBy);
+        let filter = {};
+
+        if (req.user.role === "student") {
+
+            // Students see doubts from their own class.
+
+            filter = {
+                className: req.user.className,
+                section: req.user.section
+            };
+
+        } else if (req.user.role === "faculty") {
+
+            // Faculty see doubts from their assigned subjects.
+
+            const assignedSubjects = (req.user.subjects || [])
+                .map(subject => subject.trim())
+                .filter(Boolean);
+
+            console.log("Faculty:", req.user.userId);
+            console.log("Assigned subjects:", assignedSubjects);
+
+            if (assignedSubjects.length === 0) {
+                return res.json([]);
+            }
+
+            // Case-insensitive exact subject matching.
+
+            filter = {
+                $or: assignedSubjects.map(subject => ({
+                    course: {
+                        $regex: "^" + subject.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$",
+                        $options: "i"
+                    }
+                }))
+            };
+
+        } else if (req.user.role === "admin") {
+
+            // Admin can see all doubts.
+
+            filter = {};
+
+        } else {
+
+            return res.status(403).json({
+                message: "Access denied."
+            });
+
+        }
+
+        const doubts = await Doubt.find(filter)
+            .sort({ createdAt: -1 })
+            .lean();
+
+        console.log("Doubts found:", doubts.length);
+
+        // Hide student identity from the response.
+
+        doubts.forEach(doubt => {
+
+            delete doubt.postedBy;
+
+            (doubt.answers || []).forEach(answer => {
+                delete answer.likedBy;
+            });
+
         });
-        res.json(doubts);
+
+        res.status(200).json(doubts);
+
     } catch (error) {
-        res.status(500).json({ message: "Server error: " + error.message });
+
+        console.log("Get doubts error:", error);
+
+        res.status(500).json({
+            message: "Server error: " + error.message
+        });
+
     }
 });
 
-// Faculty awards an appreciation badge to a doubt
 
-// Faculty awards an appreciation badge to a doubt
+// =====================================
+// FACULTY APPRECIATION BADGE
+// =====================================
+
 router.post("/:id/appreciation", protect, async (req, res) => {
     try {
-        // Check faculty role
+
         if (req.user.role !== "faculty") {
             return res.status(403).json({
                 message: "Only faculty can award appreciation badges."
             });
         }
 
-        // Validate doubt ID
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
             return res.status(400).json({
                 message: "Invalid doubt ID."
@@ -129,21 +244,21 @@ router.post("/:id/appreciation", protect, async (req, res) => {
             });
         }
 
-        // Verify faculty subject assignment
-        if (!(req.user.subjects || []).includes(doubt.course)) {
+        const assignedSubjects = (req.user.subjects || [])
+            .map(subject => subject.trim().toLowerCase());
+
+        if (!assignedSubjects.includes(doubt.course.trim().toLowerCase())) {
             return res.status(403).json({
                 message: "You are not assigned to this subject."
             });
         }
 
-        // Only one badge per question
         if (doubt.appreciation) {
             return res.status(400).json({
                 message: "This question already has an appreciation badge."
             });
         }
 
-        // Find student privately
         const student = await User.findOne({
             role: "student",
             userId: doubt.postedBy,
@@ -171,31 +286,65 @@ router.post("/:id/appreciation", protect, async (req, res) => {
         });
 
     } catch (error) {
+
+        console.log("Appreciation error:", error);
+
         res.status(500).json({
             message: "Server error: " + error.message
         });
+
     }
 });
 
+
+// =====================================
+// LIKE AN ANSWER
+// =====================================
 
 router.post("/:id/answers/:answerId/like", protect, async (req, res) => {
     try {
+
         const doubt = await Doubt.findById(req.params.id);
-        if (!doubt) return res.status(404).json({ message: "Doubt not found." });
+
+        if (!doubt) {
+            return res.status(404).json({
+                message: "Doubt not found."
+            });
+        }
 
         const answer = doubt.answers.id(req.params.answerId);
-        if (!answer) return res.status(404).json({ message: "Answer not found." });
+
+        if (!answer) {
+            return res.status(404).json({
+                message: "Answer not found."
+            });
+        }
 
         if (answer.likedBy.includes(req.user.userId)) {
-            return res.status(400).json({ message: "You already liked this." });
+            return res.status(400).json({
+                message: "You already liked this."
+            });
         }
+
         answer.likedBy.push(req.user.userId);
         answer.likes += 1;
+
         await doubt.save();
-        res.json({ likes: answer.likes });
+
+        res.json({
+            likes: answer.likes
+        });
+
     } catch (error) {
-        res.status(500).json({ message: "Server error: " + error.message });
+
+        console.log("Like error:", error);
+
+        res.status(500).json({
+            message: "Server error: " + error.message
+        });
+
     }
 });
+
 
 module.exports = router;

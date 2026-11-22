@@ -1,520 +1,537 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>DoubtHub | Class Doubts</title>
+
     <link rel="stylesheet" href="dashboard.css">
-<<<<<<< HEAD
-</head>
-<body>
-
-<nav class="topbar">
-    <a href="facultyDashboard.html" class="brand">DoubtHub<span>.</span></a>
-    <div class="top-links">
-        <a href="facultyDashboard.html">Dashboard</a>
-        <a href="facultyDoubts.html" class="active">Class Doubts</a>
-        <a href="index.html">Logout</a>
-=======
-
     <script src="dashboard-auth.js" defer></script>
 </head>
 
 <body data-role="faculty">
 
-<nav class="topbar">
-    <a href="facultyDashboard.html" class="brand">
-        DoubtHub<span>.</span>
-    </a>
+    <nav class="topbar">
 
-    <div class="top-links">
-        <a href="facultyDashboard.html">Dashboard</a>
-        <a href="facultyDoubts.html" class="active">Class Doubts</a>
-        <a href="index.html" id="logoutLink">Logout</a>
->>>>>>> friend/main
-    </div>
-</nav>
+        <a href="facultyDashboard.html" class="brand">
+            DoubtHub<span>.</span>
+        </a>
 
-<main class="page-container">
-<<<<<<< HEAD
-    <p class="eyebrow">CLASSROOM OVERVIEW</p>
-    <h1 class="page-title">Student Doubts</h1>
-=======
-
-    <p class="eyebrow">CLASSROOM OVERVIEW</p>
-
-    <h1 class="page-title">Student Doubts</h1>
-
->>>>>>> friend/main
-    <p class="page-subtitle">
-        Review questions from your assigned subjects and
-        identify topics that may need additional explanation.
-    </p>
-
-<<<<<<< HEAD
-    <div class="card-grid">
-        <div class="card">
-            <div class="stat-number">12</div>
-=======
-    <!-- Statistics -->
-    <div class="card-grid">
-
-        <div class="card">
-            <div class="stat-number" id="totalToday">--</div>
->>>>>>> friend/main
-            <div class="stat-label">Total doubts today</div>
+        <div class="top-links">
+            <a href="facultyDashboard.html">Dashboard</a>
+            <a href="facultyDoubts.html" class="active">Class Doubts</a>
+            <a href="index.html" id="logoutLink">Logout</a>
         </div>
 
-        <div class="card">
-<<<<<<< HEAD
-            <div class="stat-number">5</div>
-=======
-            <div class="stat-number" id="totalUnanswered">--</div>
->>>>>>> friend/main
-            <div class="stat-label">Unanswered doubts</div>
-        </div>
+    </nav>
 
-        <div class="card">
-<<<<<<< HEAD
-            <div class="stat-number">7</div>
-            <div class="stat-label">Doubts with answers</div>
-        </div>
-    </div>
 
-    <div class="section-heading">
-        <h2>Questions from your classroom</h2>
-    </div>
+    <main class="page-container">
 
-    <div class="card">
-        <div class="form-group">
-            <label for="subjectFilter">Filter by subject</label>
-            <select id="subjectFilter">
-                <option value="all">All subjects</option>
-                <option value="Web Development">Web Development</option>
-                <option value="Database Management">Database Management</option>
-                <option value="Data Structures">Data Structures</option>
-=======
-            <div class="stat-number" id="totalAnswered">--</div>
-            <div class="stat-label">Doubts with answers</div>
-        </div>
+        <p class="eyebrow">CLASSROOM OVERVIEW</p>
 
-    </div>
+        <h1 class="page-title">Student Doubts</h1>
 
-    <div class="section-heading">
-        <h2>Questions from your assigned subjects</h2>
-    </div>
-
-    <!-- Filters -->
-    <div class="card">
-
-        <div class="form-group">
-            <label for="subjectFilter">Filter by subject</label>
-
-            <select id="subjectFilter">
-                <option value="all">All assigned subjects</option>
->>>>>>> friend/main
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="statusFilter">Filter by status</label>
-<<<<<<< HEAD
-=======
-
->>>>>>> friend/main
-            <select id="statusFilter">
-                <option value="all">All questions</option>
-                <option value="unanswered">Unanswered</option>
-                <option value="answered">Answered</option>
-            </select>
-        </div>
-<<<<<<< HEAD
-    </div>
-
-    <div id="facultyQuestionList">
-        <article class="card question-card"
-                 data-subject="Web Development" data-status="unanswered">
-            <span class="badge">Web Development</span>
-            <span class="badge">Unanswered</span>
-            <h3>How does event bubbling work in JavaScript?</h3>
-            <div class="question-meta">
-                <span>Course code: WD101</span>
-                <span>•</span>
-                <span>Topic: JavaScript Events</span>
-            </div>
-            <p>Students have raised a question about how events move through HTML elements.</p>
-            <p class="form-note">Student identity hidden</p>
-        </article>
-
-        <article class="card question-card"
-                 data-subject="Database Management" data-status="answered">
-            <span class="badge badge-blue">Database Management</span>
-            <span class="badge badge-green">Answered</span>
-            <h3>What is the difference between sparse and dense indexing?</h3>
-            <div class="question-meta">
-                <span>Course code: DB102</span>
-                <span>•</span>
-                <span>Topic: Indexing</span>
-            </div>
-            <p>This question has received a classroom answer.</p>
-            <p class="form-note">Student identity hidden</p>
-        </article>
-
-        <article class="card question-card"
-                 data-subject="Data Structures" data-status="unanswered">
-            <span class="badge">Data Structures</span>
-            <span class="badge">Unanswered</span>
-            <h3>How do we implement a circular queue using an array?</h3>
-            <div class="question-meta">
-                <span>Course code: DS103</span>
-                <span>•</span>
-                <span>Topic: Queues</span>
-            </div>
-            <p>This topic may need additional explanation during class.</p>
-            <p class="form-note">Student identity hidden</p>
-        </article>
-    </div>
-
-    <p id="filterMessage" class="form-note" aria-live="polite"></p>
-</main>
-
-<footer class="footer">© 2026 DoubtHub · Faculty Dashboard</footer>
-
-<script>
-function filterQuestions() {
-    const subject = document.getElementById("subjectFilter").value;
-    const status = document.getElementById("statusFilter").value;
-    const cards = document.querySelectorAll("#facultyQuestionList .question-card");
-    let visibleCount = 0;
-
-    cards.forEach(function(card) {
-        const subjectMatches =
-            subject === "all" || card.dataset.subject === subject;
-
-        const statusMatches =
-            status === "all" || card.dataset.status === status;
-
-        if (subjectMatches && statusMatches) {
-            card.style.display = "block";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
-    });
-
-    document.getElementById("filterMessage").textContent =
-        visibleCount === 0 ? "No questions match these filters." : "";
-}
-
-document.getElementById("subjectFilter")
-    .addEventListener("change", filterQuestions);
-
-document.getElementById("statusFilter")
-    .addEventListener("change", filterQuestions);
-=======
-
-    </div>
-
-    <!-- Actual questions will be displayed here -->
-    <div id="facultyQuestionList">
-        <div class="card">Loading questions...</div>
-    </div>
-
-    <p id="filterMessage" class="form-note" aria-live="polite"></p>
-
-</main>
-
-<footer class="footer">
-    © 2026 DoubtHub · Faculty Dashboard
-</footer>
-
-<script>
-
-// Get faculty login information
-const classDoubtsToken =
-    sessionStorage.getItem("doubthubToken");
-
-const classDoubtsUser =
-    JSON.parse(sessionStorage.getItem("doubthubUser") || "null");
-
-// Get page elements
-const questionList =
-    document.getElementById("facultyQuestionList");
-
-const subjectFilter =
-    document.getElementById("subjectFilter");
-
-const statusFilter =
-    document.getElementById("statusFilter");
-
-let allFacultyDoubts = [];
-
-// Convert text into safe HTML
-function escapeQuestionHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    }[char]));
-}
-
-// Check whether doubt was posted today
-function wasPostedToday(dateValue) {
-
-    const date = new Date(dateValue);
-    const today = new Date();
-
-    return date.getFullYear() === today.getFullYear() &&
-        date.getMonth() === today.getMonth() &&
-        date.getDate() === today.getDate();
-}
-
-// Display appreciation badge
-function getAppreciationLabel(appreciation) {
-
-    if (!appreciation || !appreciation.badge) {
-        return "";
-    }
-
-    const labels = {
-        "curiosity-spark": "Curiosity Spark",
-        "deep-thinker": "Deep Thinker",
-        "mind-bender": "Mind Bender"
-    };
-
-    const label = labels[appreciation.badge];
-
-    if (!label) {
-        return "";
-    }
-
-    return `
-        <p class="form-note">
-            Appreciation: <strong>${escapeQuestionHTML(label)}</strong>
+        <p class="page-subtitle">
+            Review questions from your assigned subjects and
+            identify topics that may need additional explanation.
         </p>
-    `;
-}
 
-// Populate subject dropdown using faculty assignments
-function loadSubjectOptions() {
 
-    const assignedSubjects =
-        classDoubtsUser?.subjects || [];
+        <!-- STATISTICS -->
 
-    subjectFilter.innerHTML =
-        '<option value="all">All assigned subjects</option>';
+        <div class="card-grid">
 
-    assignedSubjects.forEach(subject => {
-
-        const option = document.createElement("option");
-
-        option.value = subject;
-        option.textContent = subject;
-
-        subjectFilter.appendChild(option);
-    });
-}
-
-// Calculate statistics
-function updateStatistics(doubts) {
-
-    const todayDoubts =
-        doubts.filter(d => wasPostedToday(d.createdAt));
-
-    const unanswered =
-        doubts.filter(d => !d.answers || d.answers.length === 0);
-
-    const answered =
-        doubts.filter(d => d.answers && d.answers.length > 0);
-
-    document.getElementById("totalToday").textContent =
-        todayDoubts.length;
-
-    document.getElementById("totalUnanswered").textContent =
-        unanswered.length;
-
-    document.getElementById("totalAnswered").textContent =
-        answered.length;
-}
-
-// Display question cards
-function displayQuestions(doubts) {
-
-    if (doubts.length === 0) {
-
-        questionList.innerHTML = `
             <div class="card">
-                No questions match these filters.
+                <div class="stat-number" id="totalToday">0</div>
+                <div class="stat-label">Total doubts today</div>
             </div>
-        `;
 
-        return;
-    }
+            <div class="card">
+                <div class="stat-number" id="totalUnanswered">0</div>
+                <div class="stat-label">Unanswered doubts</div>
+            </div>
 
-    questionList.innerHTML = doubts.map(doubt => {
+            <div class="card">
+                <div class="stat-number" id="totalAnswered">0</div>
+                <div class="stat-label">Doubts with answers</div>
+            </div>
 
-        const answered =
-            doubt.answers && doubt.answers.length > 0;
+        </div>
 
-        const status =
-            answered ? "Answered" : "Unanswered";
 
-        const appreciation =
-            getAppreciationLabel(doubt.appreciation);
+        <!-- QUESTIONS -->
 
-        return `
-            <article class="card question-card">
+        <div class="section-heading">
+            <h2>Questions from your assigned subjects</h2>
+        </div>
 
-                <span class="badge">
-                    ${escapeQuestionHTML(doubt.course)}
-                </span>
 
-                <span class="badge ${answered ? "badge-green" : ""}">
-                    ${status}
-                </span>
+        <!-- FILTERS -->
 
-                <h3>${escapeQuestionHTML(doubt.title)}</h3>
+        <div class="card">
 
-                <div class="question-meta">
-                    <span>
-                        Course code:
-                        ${escapeQuestionHTML(doubt.courseCode)}
-                    </span>
+            <div class="form-group">
 
-                    <span>•</span>
+                <label for="subjectFilter">Filter by subject</label>
 
-                    <span>
-                        Topic:
-                        ${escapeQuestionHTML(doubt.topic || "General")}
-                    </span>
-                </div>
+                <select id="subjectFilter">
+                    <option value="all">All assigned subjects</option>
+                </select>
 
-                <p>
-                    ${escapeQuestionHTML(doubt.description)}
-                </p>
+            </div>
 
-                <p class="form-note">
-                    ${answered
-                        ? doubt.answers.length + " answer(s)"
-                        : "No answers yet"}
-                </p>
 
-                ${appreciation}
+            <div class="form-group">
 
-                <p class="form-note">
-                    Student identity hidden
-                </p>
+                <label for="statusFilter">Filter by status</label>
 
-            </article>
-        `;
+                <select id="statusFilter">
 
-    }).join("");
-}
+                    <option value="all">All questions</option>
+                    <option value="unanswered">Unanswered</option>
+                    <option value="answered">Answered</option>
 
-// Apply subject and status filters
-function filterQuestions() {
+                </select>
 
-    const selectedSubject = subjectFilter.value;
-    const selectedStatus = statusFilter.value;
+            </div>
 
-    let filtered = allFacultyDoubts;
+            <button type="button" class="btn btn-gold" id="refreshButton">
+                Refresh Questions
+            </button>
 
-    if (selectedSubject !== "all") {
+        </div>
 
-        filtered = filtered.filter(doubt =>
-            doubt.course === selectedSubject
+
+        <!-- QUESTION LIST -->
+
+        <div id="facultyQuestionList">
+
+            <div class="card">
+                Loading questions...
+            </div>
+
+        </div>
+
+        <p id="filterMessage" class="form-note"></p>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 DoubtHub · Faculty Dashboard
+    </footer>
+
+
+    <script>
+
+        // =====================================
+        // LOGIN INFORMATION
+        // =====================================
+
+        const token = sessionStorage.getItem("doubthubToken");
+
+        const facultyUser = JSON.parse(
+            sessionStorage.getItem("doubthubUser") || "null"
         );
-    }
 
-    if (selectedStatus === "unanswered") {
 
-        filtered = filtered.filter(doubt =>
-            !doubt.answers || doubt.answers.length === 0
-        );
+        // =====================================
+        // ELEMENTS
+        // =====================================
 
-    } else if (selectedStatus === "answered") {
+        const questionList =
+            document.getElementById("facultyQuestionList");
 
-        filtered = filtered.filter(doubt =>
-            doubt.answers && doubt.answers.length > 0
-        );
-    }
+        const subjectFilter =
+            document.getElementById("subjectFilter");
 
-    displayQuestions(filtered);
-}
+        const statusFilter =
+            document.getElementById("statusFilter");
 
-// Fetch doubts from backend
-async function loadFacultyDoubts() {
+        const filterMessage =
+            document.getElementById("filterMessage");
 
-    try {
+        const refreshButton =
+            document.getElementById("refreshButton");
 
-        if (!classDoubtsToken) {
-            throw new Error("Please sign in again.");
+        let allFacultyDoubts = [];
+
+
+        // =====================================
+        // SAFE HTML
+        // =====================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+
+            }[char]));
+
         }
 
-        if (!classDoubtsUser ||
-            classDoubtsUser.role !== "faculty") {
-            throw new Error("Faculty login required.");
+
+        // =====================================
+        // NORMALIZE SUBJECT NAME
+        // =====================================
+
+        function normalizeSubject(subject) {
+
+            return String(subject || "")
+                .trim()
+                .toLowerCase();
+
         }
 
-        loadSubjectOptions();
 
-        const response = await fetch("/api/doubts", {
-            method: "GET",
+        // =====================================
+        // CHECK TODAY
+        // =====================================
 
-            headers: {
-                "Authorization": "Bearer " + classDoubtsToken
+        function wasPostedToday(dateValue) {
+
+            if (!dateValue) return false;
+
+            const date = new Date(dateValue);
+            const today = new Date();
+
+            return date.getFullYear() === today.getFullYear() &&
+                date.getMonth() === today.getMonth() &&
+                date.getDate() === today.getDate();
+
+        }
+
+
+        // =====================================
+        // APPRECIATION BADGE
+        // =====================================
+
+        function getAppreciationLabel(appreciation) {
+
+            if (!appreciation || !appreciation.badge) {
+                return "";
             }
-        });
 
-        const data = await response.json();
+            const labels = {
 
-        if (!response.ok) {
-            throw new Error(
-                data.message || "Unable to load doubts."
+                "curiosity-spark": "Curiosity Spark",
+                "deep-thinker": "Deep Thinker",
+                "mind-bender": "Mind Bender"
+
+            };
+
+            const label = labels[appreciation.badge];
+
+            if (!label) return "";
+
+            return `
+                <p class="form-note">
+                    Appreciation:
+                    <strong>${escapeHTML(label)}</strong>
+                </p>
+            `;
+
+        }
+
+
+        // =====================================
+        // LOAD SUBJECT OPTIONS
+        // =====================================
+
+        function loadSubjectOptions() {
+
+            const assignedSubjects = facultyUser.subjects || [];
+
+            subjectFilter.innerHTML = `
+                <option value="all">All assigned subjects</option>
+            `;
+
+            assignedSubjects.forEach(subject => {
+
+                const option = document.createElement("option");
+
+                option.value = subject;
+                option.textContent = subject;
+
+                subjectFilter.appendChild(option);
+
+            });
+
+        }
+
+
+        // =====================================
+        // UPDATE STATISTICS
+        // =====================================
+
+        function updateStatistics(doubts) {
+
+            const todayDoubts = doubts.filter(d =>
+                wasPostedToday(d.createdAt)
             );
+
+            const unanswered = doubts.filter(d =>
+                !d.answers || d.answers.length === 0
+            );
+
+            const answered = doubts.filter(d =>
+                d.answers && d.answers.length > 0
+            );
+
+            document.getElementById("totalToday").textContent =
+                todayDoubts.length;
+
+            document.getElementById("totalUnanswered").textContent =
+                unanswered.length;
+
+            document.getElementById("totalAnswered").textContent =
+                answered.length;
+
         }
 
-        if (!Array.isArray(data)) {
-            throw new Error("Unexpected response from server.");
+
+        // =====================================
+        // DISPLAY QUESTIONS
+        // =====================================
+
+        function displayQuestions(doubts) {
+
+            if (doubts.length === 0) {
+
+                questionList.innerHTML = `
+                    <div class="card">
+                        No questions found for your assigned subjects.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            questionList.innerHTML = doubts.map(doubt => {
+
+                const answers = doubt.answers || [];
+
+                const answered = answers.length > 0;
+
+                const status = answered
+                    ? "Answered"
+                    : "Unanswered";
+
+                return `
+
+                    <article class="card question-card">
+
+                        <span class="badge">
+                            ${escapeHTML(doubt.course)}
+                        </span>
+
+                        <span class="badge ${answered ? "badge-green" : ""}">
+                            ${status}
+                        </span>
+
+                        <h3>
+                            ${escapeHTML(doubt.title)}
+                        </h3>
+
+                        <div class="question-meta">
+
+                            <span>
+                                Course code:
+                                ${escapeHTML(doubt.courseCode)}
+                            </span>
+
+                            <span>•</span>
+
+                            <span>
+                                Topic:
+                                ${escapeHTML(doubt.topic || "General")}
+                            </span>
+
+                        </div>
+
+                        <p>
+                            ${escapeHTML(doubt.description)}
+                        </p>
+
+                        <p class="form-note">
+                            ${answers.length} answer(s)
+                        </p>
+
+                        ${getAppreciationLabel(doubt.appreciation)}
+
+                        <p class="form-note">
+                            Student identity hidden
+                        </p>
+
+                    </article>
+
+                `;
+
+            }).join("");
+
         }
 
-        // Backend already filters by assigned subjects.
-        allFacultyDoubts = data;
 
-        // Calculate statistics using actual database data
-        updateStatistics(allFacultyDoubts);
+        // =====================================
+        // FILTER QUESTIONS
+        // =====================================
 
-        // Display all assigned-subject doubts
-        displayQuestions(allFacultyDoubts);
+        function filterQuestions() {
 
-    } catch (error) {
+            const selectedSubject = subjectFilter.value;
 
-        console.error("Faculty doubts error:", error);
+            const selectedStatus = statusFilter.value;
 
-        questionList.innerHTML = `
-            <div class="card">
-                ${escapeQuestionHTML(error.message)}
-            </div>
-        `;
+            let filtered = allFacultyDoubts;
 
-        document.getElementById("totalToday").textContent = "--";
-        document.getElementById("totalUnanswered").textContent = "--";
-        document.getElementById("totalAnswered").textContent = "--";
-    }
-}
 
-// Filter events
-subjectFilter.addEventListener("change", filterQuestions);
-statusFilter.addEventListener("change", filterQuestions);
+            if (selectedSubject !== "all") {
 
-// Start
-loadFacultyDoubts();
+                filtered = filtered.filter(doubt =>
+                    normalizeSubject(doubt.course) ===
+                    normalizeSubject(selectedSubject)
+                );
 
->>>>>>> friend/main
-</script>
+            }
+
+
+            if (selectedStatus === "unanswered") {
+
+                filtered = filtered.filter(doubt =>
+                    !doubt.answers || doubt.answers.length === 0
+                );
+
+            } else if (selectedStatus === "answered") {
+
+                filtered = filtered.filter(doubt =>
+                    doubt.answers && doubt.answers.length > 0
+                );
+
+            }
+
+
+            displayQuestions(filtered);
+
+            filterMessage.textContent =
+                filtered.length === 0
+                    ? "No questions match these filters."
+                    : "";
+
+        }
+
+
+        // =====================================
+        // FETCH DOUBTS
+        // =====================================
+
+        async function loadFacultyDoubts() {
+
+            try {
+
+                if (!token) {
+                    throw new Error("Please sign in again.");
+                }
+
+                if (!facultyUser || facultyUser.role !== "faculty") {
+                    throw new Error("Faculty login required.");
+                }
+
+                loadSubjectOptions();
+
+                questionList.innerHTML = `
+                    <div class="card">Loading questions...</div>
+                `;
+
+                const response = await fetch("/api/doubts", {
+
+                    method: "GET",
+
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+
+                });
+
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message || "Unable to load doubts."
+                    );
+
+                }
+
+
+                if (!Array.isArray(data)) {
+
+                    throw new Error("Invalid server response.");
+
+                }
+
+
+                allFacultyDoubts = data;
+
+                updateStatistics(allFacultyDoubts);
+
+                filterQuestions();
+
+                console.log("Faculty doubts loaded:", allFacultyDoubts);
+
+            } catch (error) {
+
+                console.error("Faculty doubts error:", error);
+
+                questionList.innerHTML = `
+                    <div class="card">
+                        ${escapeHTML(error.message)}
+                    </div>
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // EVENTS
+        // =====================================
+
+        subjectFilter.addEventListener(
+            "change",
+            filterQuestions
+        );
+
+        statusFilter.addEventListener(
+            "change",
+            filterQuestions
+        );
+
+        refreshButton.addEventListener(
+            "click",
+            loadFacultyDoubts
+        );
+
+
+        // =====================================
+        // START
+        // =====================================
+
+        loadFacultyDoubts();
+
+    </script>
 
 </body>
 </html>

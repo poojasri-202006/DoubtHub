@@ -75,48 +75,59 @@
 <footer class="footer">© 2026 DoubtHub · Learn · Share · Grow</footer>
 
 <script>
-<<<<<<< HEAD
-document.getElementById("doubtForm").addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    document.getElementById("postMessage").textContent =
-        "Form validated. Connect the backend to save your doubt to MongoDB.";
-});
-</script>
-
-=======
 document.getElementById("doubtForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const message = document.getElementById("postMessage");
+    console.log("Post Doubt button clicked!");
+
     const token = sessionStorage.getItem("doubthubToken");
+    const message = document.getElementById("postMessage");
+
+    if (!token) {
+        message.textContent = "Please login again.";
+        return;
+    }
+
+    const doubtData = {
+        course: document.getElementById("course").value,
+        courseCode: document.getElementById("courseCode").value,
+        topic: document.getElementById("topic").value,
+        title: document.getElementById("questionTitle").value,
+        description: document.getElementById("question").value
+    };
 
     try {
+        message.textContent = "Posting doubt...";
+
         const response = await fetch("/api/doubts", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": "Bearer " + token
             },
-            body: JSON.stringify({
-                course: document.getElementById("course").value,
-                courseCode: document.getElementById("courseCode").value.trim(),
-                topic: document.getElementById("topic").value.trim(),
-                title: document.getElementById("questionTitle").value.trim(),
-                description: document.getElementById("question").value.trim()
-            })
+            body: JSON.stringify(doubtData)
         });
 
         const result = await response.json();
-        if (!response.ok) throw new Error(result.message);
 
-        message.textContent = result.message;
+        console.log("Server response:", result);
+
+        if (!response.ok) {
+            message.textContent = result.message || "Posting failed.";
+            return;
+        }
+
+        message.textContent = "Doubt posted successfully!";
         document.getElementById("doubtForm").reset();
+
     } catch (error) {
-        message.textContent = error.message;
+        console.error("Error:", error);
+        message.textContent = "Server connection failed.";
     }
 });
+
+
 </script>
->>>>>>> friend/main
-</body>
-</html>
+
+</body></html>
