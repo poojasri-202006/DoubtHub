@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>DoubtHub | Faculty Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
 </head>
@@ -31,10 +32,67 @@
             <span class="eyebrow">TODAY</span>
             <div class="stat-number">12</div>
             <div class="stat-label">Doubts raised today</div>
+=======
+
+    <title>DoubtHub | Faculty Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="dashboard-auth.js" defer></script>
+    <script src="faculty-analytics.js" defer></script>
+</head>
+
+<body data-role="faculty">
+
+<nav class="topbar">
+
+    <a href="facultyDashboard.html" class="brand">
+        DoubtHub<span>.</span>
+    </a>
+
+    <div class="top-links">
+        <a href="facultyDashboard.html" class="active">Dashboard</a>
+        <a href="facultyDoubts.html">Class Doubts</a>
+        <a href="index.html" id="logoutLink">Logout</a>
+    </div>
+
+</nav>
+
+<main class="page-container">
+
+    <p class="eyebrow">FACULTY SPACE</p>
+
+    <h1 class="page-title">
+        Welcome, <span id="userName">Faculty</span>.
+    </h1>
+
+    <p class="page-subtitle">
+        Understand what your students find challenging and
+        help them learn with confidence.
+
+        <br><br>
+
+        <strong>Assigned subjects:</strong>
+        <span id="facultySubjects">Loading...</span>
+    </p>
+
+    <!-- Analytics cards -->
+
+    <div class="card-grid">
+
+        <div class="card">
+            <span class="eyebrow">TODAY</span>
+
+            <div class="stat-number" id="todayCount">--</div>
+
+            <div class="stat-label">
+                Doubts raised today
+            </div>
+>>>>>>> friend/main
         </div>
 
         <div class="card">
             <span class="eyebrow">NEED ATTENTION</span>
+<<<<<<< HEAD
             <div class="stat-number">5</div>
             <div class="stat-label">Questions without answers</div>
         </div>
@@ -84,6 +142,67 @@
 </main>
 
 <footer class="footer">© 2026 DoubtHub · Faculty Dashboard</footer>
+=======
+
+            <div class="stat-number" id="unansweredCount">--</div>
+
+            <div class="stat-label">
+                Questions without answers
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="eyebrow">THIS WEEK</span>
+
+            <div class="stat-number" id="weekCount">--</div>
+
+            <div class="stat-label">
+                Doubts raised this week
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Subject-wise analytics -->
+
+    <div class="section-heading">
+        <h2>Doubts by subject</h2>
+    </div>
+
+    <div class="card-grid" id="subjectAnalytics">
+
+        <div class="card">
+            Loading subject analytics...
+        </div>
+
+    </div>
+
+    <!-- Unanswered questions -->
+
+    <div class="section-heading">
+
+        <h2>Questions requiring attention</h2>
+
+        <a href="facultyDoubts.html" class="btn btn-outline btn-small">
+            View all
+        </a>
+
+    </div>
+
+    <div id="attentionList">
+
+        <div class="card">
+            Loading unanswered questions...
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 DoubtHub · Faculty Dashboard
+</footer>
+>>>>>>> friend/main
 
 </body>
 </html>

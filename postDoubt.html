@@ -75,6 +75,7 @@
 <footer class="footer">© 2026 DoubtHub · Learn · Share · Grow</footer>
 
 <script>
+<<<<<<< HEAD
 document.getElementById("doubtForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -83,5 +84,39 @@ document.getElementById("doubtForm").addEventListener("submit", function(event) 
 });
 </script>
 
+=======
+document.getElementById("doubtForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("postMessage");
+    const token = sessionStorage.getItem("doubthubToken");
+
+    try {
+        const response = await fetch("/api/doubts", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                course: document.getElementById("course").value,
+                courseCode: document.getElementById("courseCode").value.trim(),
+                topic: document.getElementById("topic").value.trim(),
+                title: document.getElementById("questionTitle").value.trim(),
+                description: document.getElementById("question").value.trim()
+            })
+        });
+
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message);
+
+        message.textContent = result.message;
+        document.getElementById("doubtForm").reset();
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+</script>
+>>>>>>> friend/main
 </body>
 </html>

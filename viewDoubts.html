@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> friend/main
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +9,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DoubtHub | Explore Doubts</title>
     <link rel="stylesheet" href="dashboard.css">
+<<<<<<< HEAD
 </head>
 <body>
+=======
+    <script src="dashboard-auth.js" defer></script>
+</head>
+<body data-role="student">
+>>>>>>> friend/main
 
 <nav class="topbar">
     <a href="studentDashboard.html" class="brand">DoubtHub<span>.</span></a>
@@ -15,7 +24,11 @@
         <a href="studentDashboard.html">Dashboard</a>
         <a href="postDoubt.html">Ask a Doubt</a>
         <a href="viewDoubts.html" class="active">Explore Doubts</a>
+<<<<<<< HEAD
         <a href="index.html">Logout</a>
+=======
+        <a href="index.html" id="logoutLink">Logout</a>
+>>>>>>> friend/main
     </div>
 </nav>
 
@@ -31,6 +44,7 @@
 
     <div class="section-heading">
         <h2>Recent doubts</h2>
+<<<<<<< HEAD
         <span class="badge">MCA — Section A</span>
     </div>
 
@@ -93,11 +107,18 @@
             <p class="form-note answer-message" aria-live="polite"></p>
         </article>
     </div>
+=======
+        <span class="badge" id="classInfo">Your class</span>
+    </div>
+
+    <div id="doubtList"></div>
+>>>>>>> friend/main
 </main>
 
 <footer class="footer">© 2026 DoubtHub · Learn · Share · Grow</footer>
 
 <script>
+<<<<<<< HEAD
 document.querySelectorAll(".like-btn").forEach(function(button) {
     button.addEventListener("click", function() {
         const count = button.querySelector(".likes");
@@ -134,3 +155,95 @@ document.getElementById("searchDoubts").addEventListener("input", function() {
 
 </body>
 </html>
+=======
+const authToken = sessionStorage.getItem("doubthubToken");
+const list = document.getElementById("doubtList");
+
+function esc(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+async function loadDoubts() {
+    const res = await fetch("/api/doubts", {
+        headers: { Authorization: "Bearer " + authToken }
+    });
+    const doubts = await res.json();
+
+    if (!res.ok) {
+        list.innerHTML = '<p class="empty-note">' + esc(doubts.message) + '</p>';
+        return;
+    }
+    if (doubts.length === 0) {
+        list.innerHTML = '<p class="empty-note">No doubts yet. Be the first to ask!</p>';
+        return;
+    }
+
+    list.innerHTML = doubts.map(function (d) {
+        const answers = d.answers.map(function (a) {
+            return '<div class="answer-box">' +
+                '<p>' + esc(a.text) + '</p>' +
+                '<button type="button" class="btn btn-outline btn-small like-btn" ' +
+                'data-doubt="' + d._id + '" data-answer="' + a._id + '">♡ Like ' +
+                '<span class="likes">' + a.likes + '</span></button></div>';
+        }).join("");
+
+        return '<article class="card question-card">' +
+            '<span class="badge">' + esc(d.course) + '</span>' +
+            '<h3>' + esc(d.title) + '</h3>' +
+            '<div class="question-meta"><span>Course code: ' + esc(d.courseCode) + '</span>' +
+            '<span>•</span><span>' + d.answers.length + ' answers</span></div>' +
+            '<p>' + esc(d.description) + '</p>' + answers +
+            '<div class="form-group" style="margin-top:20px">' +
+            '<label>Your answer</label><textarea placeholder="Share your explanation..."></textarea></div>' +
+            '<button type="button" class="btn answer-btn" data-doubt="' + d._id + '">Submit Answer</button>' +
+            '<p class="form-note answer-message" aria-live="polite"></p></article>';
+    }).join("");
+}
+
+list.addEventListener("click", async function (event) {
+    const likeBtn = event.target.closest(".like-btn");
+    const answerBtn = event.target.closest(".answer-btn");
+
+    if (likeBtn) {
+        const res = await fetch("/api/doubts/" + likeBtn.dataset.doubt +
+            "/answers/" + likeBtn.dataset.answer + "/like", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + authToken }
+        });
+        const data = await res.json();
+        if (res.ok) {
+            likeBtn.querySelector(".likes").textContent = data.likes;
+            likeBtn.disabled = true;
+        }
+    }
+
+    if (answerBtn) {
+        const card = answerBtn.closest(".question-card");
+        const text = card.querySelector("textarea").value.trim();
+        const msg = card.querySelector(".answer-message");
+        if (!text) { msg.textContent = "Please enter your answer first."; return; }
+
+        const res = await fetch("/api/doubts/" + answerBtn.dataset.doubt + "/answers", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: "Bearer " + authToken },
+            body: JSON.stringify({ text: text })
+        });
+        if (res.ok) { loadDoubts(); } else { msg.textContent = "Could not save answer."; }
+    }
+});
+
+document.getElementById("searchDoubts").addEventListener("input", function () {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll("#doubtList .question-card").forEach(function (card) {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? "block" : "none";
+    });
+});
+
+loadDoubts();
+</script>
+
+</body>
+</html>
+>>>>>>> friend/main

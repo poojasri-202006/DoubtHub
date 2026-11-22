@@ -6,7 +6,13 @@ require("dotenv").config();
 const app = express();
 
 app.use(express.json());
+<<<<<<< HEAD
 app.use(express.static(__dirname));
+=======
+app.use("/api/auth", require("./routes/auth"));
+app.use(express.static(__dirname));
+app.use("/api/doubts", require("./routes/doubt"));
+>>>>>>> friend/main
 
 app.get("/", (req, res) => {
     res.sendFile(__dirname + "/index.html");
