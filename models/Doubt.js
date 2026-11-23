@@ -1,47 +1,27 @@
-
 const mongoose = require("mongoose");
 
 const answerSchema = new mongoose.Schema({
-    text: { type: String, required: true, trim: true },
-    answeredBy: { type: String, required: true },
+    text: { type: String, required: true },
     likes: { type: Number, default: 0 },
-    likedBy: [String]
+    answeredBy: String,                                  // real roll number (private)
+    answeredByAlias: { type: String, default: "Anonymous" },
+    appreciation: { badge: String, givenAt: Date }
 }, { timestamps: true });
-
-const appreciationSchema = new mongoose.Schema({
-    badge: {
-        type: String,
-        enum: ["curiosity-spark", "deep-thinker", "mind-bender"],
-        required: true
-    },
-    awardedBy: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "User",
-        required: true
-    },
-    awardedAt: {
-        type: Date,
-        default: Date.now
-    }
-}, { _id: false });
 
 const doubtSchema = new mongoose.Schema({
     course: { type: String, required: true },
-    courseCode: { type: String, required: true, trim: true },
-    topic: { type: String, trim: true },
-    title: { type: String, required: true, trim: true },
-    description: { type: String, required: true, trim: true },
-    postedBy: { type: String, required: true },
+    courseCode: { type: String, required: true },
+    topic: { type: String, default: "" },
+    title: { type: String, required: true },
+    description: { type: String, required: true },
+
+    postedBy: String,                                    // real roll number (private)
+    postedByAlias: { type: String, default: "Anonymous" },
+    appreciation: { badge: String, givenAt: Date },
+
     className: String,
     section: String,
-    answers: [answerSchema],
-
-    // Faculty appreciation
-    appreciation: {
-        type: appreciationSchema,
-        default: null
-    }
-
+    answers: [answerSchema]
 }, { timestamps: true });
 
 module.exports = mongoose.model("Doubt", doubtSchema);

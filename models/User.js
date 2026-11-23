@@ -39,9 +39,9 @@ const userSchema = new mongoose.Schema({
 
     className: String,
     section: String,
-    subjects: [String]
-
-}, { timestamps: true });
+    subjects: [String], 
+ alias:  { type: String, unique: true, sparse: true },
+    badges: { type: Map, of: Number, default: {} }},{ timestamps: true });
 
 userSchema.index({ role: 1, userId: 1 }, { unique: true });
 

@@ -81,11 +81,16 @@
         </div>
 
         <div id="recentDoubts"></div>
+<div class="section-heading">
+    <h2>My Appreciation 🏆</h2>
+</div>
 
-        <div class="section-heading">
-            <h2>Classroom reminder</h2>
-        </div>
+<div id="myAppreciations"></div>
 
+<div class="section-heading">
+    <h2>Classroom reminder</h2>
+</div>
+        
         <div class="card">
             <h3>Knowledge grows when shared.</h3>
             <p>
@@ -165,9 +170,59 @@
                     '<div class="card"><p>Could not load doubts.</p></div>';
 
             }
-
         })();
-    </script>
+      async function loadMyAppreciations() {
+
+    const box = document.getElementById("myAppreciations");
+    const token = sessionStorage.getItem("doubthubToken");
+
+    function esc(text) {
+        const div = document.createElement("div");
+        div.textContent = text || "";
+        return div.innerHTML;
+    }
+
+    try {
+
+        const res = await fetch("/api/doubts/appreciations/mine", {
+            headers: {
+                Authorization: "Bearer " + token
+            }
+        });
+
+        const items = await res.json();
+
+        if (!res.ok) {
+            box.innerHTML = '<div class="card">Unable to load appreciation.</div>';
+            return;
+        }
+
+        if (!Array.isArray(items) || items.length === 0) {
+            box.innerHTML = '<div class="card">No appreciation received yet.</div>';
+            return;
+        }
+
+        box.innerHTML = items.map(function(item) {
+            return `
+                <div class="card">
+                    <span class="badge badge-blue">
+                        🏆 ${esc(item.badge)}
+                    </span>
+                    <h3>${esc(item.doubtTitle || "Appreciation")}</h3>
+                    <p>Type: ${esc(item.type)}</p>
+                    <p>${new Date(item.createdAt).toLocaleDateString()}</p>
+                </div>
+            `;
+        }).join("");
+
+    } catch (error) {
+        console.error("Appreciation error:", error);
+        box.innerHTML = '<div class="card">Unable to load appreciation.</div>';
+    }
+}
+
+// IMPORTANT: Call the function
+loadMyAppreciations(); </script>
 
 </body>
 </html>

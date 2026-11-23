@@ -1,13 +1,12 @@
-
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
-
+const generateAlias = require("../Utils/alias");   // alias.js is in your "scripts" folder
 const router = express.Router();
 
 
-// AUTHENTICATE LOGGED-IN USER
+// AUTHENTICATE LOGGED-IN USER (also exported as "protect" for other routes)
 async function authenticateUser(req, res, next) {
     try {
         const authHeader = req.headers.authorization;
@@ -152,6 +151,9 @@ router.post("/admin/create-account", requireAdmin, async (req, res) => {
             password: hashedPassword,
             mustChangePassword: true,
 
+            // dummy roll number (students only)
+            alias: role === "student" ? await generateAlias() : undefined,
+
             className: role === "student" ? className.trim() : undefined,
             section: role === "student" ? section.trim() : undefined,
 
@@ -166,6 +168,7 @@ router.post("/admin/create-account", requireAdmin, async (req, res) => {
                 role: newUser.role,
                 userId: newUser.userId,
                 fullName: newUser.fullName,
+                alias: newUser.alias,
                 mustChangePassword: newUser.mustChangePassword
             }
         });
@@ -265,6 +268,12 @@ router.post("/login", async (req, res) => {
             throw new Error("JWT_SECRET is missing from environment configuration.");
         }
 
+        // Older students created before this feature get a dummy roll number now.
+        if (user.role === "student" && !user.alias) {
+            user.alias = await generateAlias();
+            await user.save();
+        }
+
         const token = jwt.sign(
             {
                 id: user._id,
@@ -285,6 +294,7 @@ router.post("/login", async (req, res) => {
                 className: user.className,
                 section: user.section,
                 subjects: user.subjects || [],
+                alias: user.alias,
                 mustChangePassword: user.mustChangePassword
             }
         });
@@ -299,3 +309,4 @@ router.post("/login", async (req, res) => {
 });
 
 module.exports = router;
+module.exports.protect = authenticateUser;

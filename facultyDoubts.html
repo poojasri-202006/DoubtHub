@@ -368,10 +368,24 @@
                         </p>
 
                         ${getAppreciationLabel(doubt.appreciation)}
+<div class="form-group">
+    <label>Give appreciation badge</label>
 
-                        <p class="form-note">
-                            Student identity hidden
-                        </p>
+    <select class="question-badge-select">
+        <option value="">Select a badge</option>
+        <option value="curiosity-spark">Curiosity Spark</option>
+        <option value="deep-thinker">Deep Thinker</option>
+        <option value="mind-bender">Mind Bender</option>
+    </select>
+
+    <button
+        type="button"
+        class="btn btn-gold btn-small award-question-badge"
+        data-id="${escapeHTML(doubt._id)}">
+        Award Badge
+    </button>
+</div>
+                        
 
                     </article>
 
@@ -524,7 +538,55 @@
             loadFacultyDoubts
         );
 
+questionList.addEventListener("click", async function(event) {
 
+    const button = event.target.closest(".award-question-badge");
+
+    if (!button) return;
+
+    const card = button.closest(".question-card");
+    const select = card.querySelector(".question-badge-select");
+    const badge = select.value;
+    const doubtId = button.dataset.id;
+
+    if (!badge) {
+        alert("Please select a badge.");
+        return;
+    }
+
+    try {
+
+        button.disabled = true;
+
+        const response = await fetch(
+            "/api/doubts/" + doubtId + "/appreciate",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({ badge: badge })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Could not award badge.");
+            button.disabled = false;
+            return;
+        }
+
+        alert(data.message);
+        await loadFacultyDoubts();
+
+    } catch (error) {
+        console.error("Award badge error:", error);
+        alert("Unable to award badge.");
+        button.disabled = false;
+    }
+});
         // =====================================
         // START
         // =====================================

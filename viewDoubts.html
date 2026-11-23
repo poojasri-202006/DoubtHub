@@ -173,8 +173,14 @@ async function loadDoubts() {
         }).join("");
 
         return '<article class="card question-card">' +
-            '<span class="badge">' + esc(d.course) + '</span>' +
-            '<h3>' + esc(d.title) + '</h3>' +
+    '<span class="badge">' + esc(d.course) + '</span>' +
+
+    (d.appreciation && d.appreciation.badge
+        ? '<span class="badge badge-blue">🏆 ' +
+          esc(d.appreciation.badge) + '</span>'
+        : '') +
+
+    '<h3>' + esc(d.title) + '</h3>' +
             '<div class="question-meta"><span>Course code: ' + esc(d.courseCode) + '</span>' +
             '<span>•</span><span>' + d.answers.length + ' answers</span></div>' +
             '<p>' + esc(d.description) + '</p>' + answers +
