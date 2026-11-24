@@ -352,7 +352,7 @@
 
     <script>
         const token = sessionStorage.getItem("doubthubToken");
-
+        const generateAlias = require("../utils/generateAlias");
         let currentUser = null;
 
         try {
@@ -432,6 +432,7 @@
 
                 formData.section =
                     document.getElementById("section").value.trim();
+                 userData.alias = await generateAlias();
             }
 
             if (currentRole === "faculty") {

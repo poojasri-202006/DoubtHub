@@ -363,9 +363,37 @@
                             ${escapeHTML(doubt.description)}
                         </p>
 
-                        <p class="form-note">
-                            ${answers.length} answer(s)
-                        </p>
+                       <p class="form-note">
+    Posted by:
+    <strong>${escapeHTML(doubt.postedByAlias || "Anonymous")}</strong>
+</p>
+
+<p class="form-note">
+    ${answers.length} answer(s)
+</p>
+
+<div class="answers-list">
+    ${answers.map(answer => `
+        <div class="answer-card">
+
+            <p>
+                ${escapeHTML(answer.text)}
+            </p>
+
+            <p class="form-note">
+                Answered by:
+                <strong>
+                    ${escapeHTML(answer.answeredByAlias || "Anonymous")}
+                </strong>
+            </p>
+
+            <p class="form-note">
+                Likes: ${answer.likes || 0}
+            </p>
+
+        </div>
+    `).join("")}
+</div>
 
                         ${getAppreciationLabel(doubt.appreciation)}
 <div class="form-group">
